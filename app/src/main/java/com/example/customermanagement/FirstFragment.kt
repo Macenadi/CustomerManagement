@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.example.customermanagement.databinding.FragmentFirstBinding
 import com.example.customermanagement.models.Customer
 import com.example.customermanagement.services.FirebaseService
@@ -52,6 +53,13 @@ class FirstFragment : Fragment() {
         // Calculate Total Balance button
         binding.buttonCalculateTotal.setOnClickListener {
             calculateTotalBalance()
+        }
+
+        // Open Dublin Weather page
+        binding.buttonOpenWeather.setOnClickListener {
+            findNavController().navigate(
+                R.id.action_FirstFragment_to_SecondFragment
+            )
         }
     }
 
